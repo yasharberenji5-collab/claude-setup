@@ -9,10 +9,10 @@ Don't put secrets in this repo: it's public.
 
 ---
 
-# ECC: Python edition
+# ECC: Python + Swift edition
 
-A trimmed-down version of [ECC](https://github.com/affaan-m/ECC) v2.2.3 (MIT, by Affaan Mustafa) for Claude Code, focused on Python.
-It keeps the parts that help with Python work and drops the rest: other languages, the hook runtime that runs on every tool call, and ECC's own tooling.
+A trimmed-down version of [ECC](https://github.com/affaan-m/ECC) v2.2.3 (MIT, by Affaan Mustafa) for Claude Code, focused on Python, plus its Swift/iOS pack for the iPhone app.
+It keeps the parts that help with Python and Swift work and drops the rest: other languages, the hook runtime that runs on every tool call, and ECC's own tooling.
 
 ## Install
 
@@ -31,16 +31,18 @@ If you already have a file with the same name, the installer backs it up first a
 
 ## What's included
 
-**Agents (18).** Claude hands work to these automatically, or you can ask for one by name:
-planner, architect, code-explorer, code-reviewer, **python-reviewer**, **django-reviewer**, **fastapi-reviewer**, **mle-reviewer**, database-reviewer, build-error-resolver, **pytorch-build-resolver**, tdd-guide, security-reviewer, silent-failure-hunter, refactor-cleaner, performance-optimizer, doc-updater, docs-lookup
+**Agents (20).** Claude hands work to these automatically, or you can ask for one by name:
+planner, architect, code-explorer, code-reviewer, **python-reviewer**, **django-reviewer**, **fastapi-reviewer**, **mle-reviewer**, database-reviewer, build-error-resolver, **pytorch-build-resolver**, tdd-guide, security-reviewer, silent-failure-hunter, refactor-cleaner, performance-optimizer, doc-updater, docs-lookup, **swift-reviewer**, **swift-build-resolver**
 
 **Slash commands (8):**
 `/plan` · `/feature-dev` · `/python-review` · `/fastapi-review` · `/build-fix` · `/test-coverage` · `/refactor-clean` · `/update-docs`
 
-**Skills (23).** These load on their own when relevant:
+**Skills (28).** These load on their own when relevant:
 python-patterns, python-testing, pytorch-patterns, django-patterns / -tdd / -security / -verification / -celery, fastapi-patterns, mle-workflow, tdd-workflow (rewritten for pytest / uv / poetry), coding-standards, error-handling, api-design, backend-patterns, database-migrations, postgres-patterns, docker-patterns, git-workflow, search-first, verification-loop, generating-python-installer, regex-vs-llm-structured-text
 
-**Rules.** `rules/ecc/common` (style, testing, security, git) plus `rules/ecc/python`. The Python rules apply only to `*.py` files.
+Swift/iOS: **swiftui-patterns**, **liquid-glass-design** (iOS 26 glass UI), **swift-concurrency-6-2**, **swift-actor-persistence**, **swift-protocol-di-testing**
+
+**Rules.** `rules/ecc/common` (style, testing, security, git) plus `rules/ecc/python` and `rules/ecc/swift`. The Python rules apply only to `*.py` files, the Swift rules only to `*.swift` files. No Swift hooks are installed.
 
 **One hook, opt-in per project.** After Claude edits a `.py` file, it runs `ruff check --fix` and `ruff format` and shows Claude any lint it couldn't fix, but **only if that project has a ruff config** (`ruff.toml`, `.ruff.toml`, or a `pyproject.toml` with `[tool.ruff]`). Projects without one are never restyled. To opt a project in, add a `ruff.toml` (it can be empty). If neither `ruff` nor `uvx` is installed, the hook does nothing.
 
@@ -58,7 +60,8 @@ These three come from a TikTok by @jackroberts___. Each is a full copy of a publ
 
 ## What changed from upstream ECC
 
-- About 50 language and stack packs not related to Python were dropped, along with ECC's own tooling (session manager, cost tracker, "instincts", multi-model orchestration and the like).
+- The Swift pack (5 skills, the swift rules, swift-reviewer and swift-build-resolver) was added after a TikTok about ECC (@saraev.clips), unchanged except that `rules/swift/hooks.md` now says no Swift hooks are installed.
+- About 50 language and stack packs not related to Python or Swift were dropped, along with ECC's own tooling (session manager, cost tracker, "instincts", multi-model orchestration and the like).
 - ECC's 20+ Node hooks, which fire on every Bash, Edit, Write and MCP call, were swapped for the single ruff hook above.
 - These were left out because Claude Code already has its own version: `/code-review`, `/security-review`, `/simplify`, deep-research.
 - `tdd-workflow` now finds Python test runners instead of npm, pnpm or bun. `/plan` no longer points to commands that aren't included. `docker-patterns` no longer has ECC's internal installer-harness section. `/quality-gate` was removed because it needed the ECC runtime.
