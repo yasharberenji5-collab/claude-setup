@@ -37,14 +37,25 @@ planner, architect, code-explorer, code-reviewer, **python-reviewer**, **django-
 **Slash commands (8):**
 `/plan` · `/feature-dev` · `/python-review` · `/fastapi-review` · `/build-fix` · `/test-coverage` · `/refactor-clean` · `/update-docs`
 
-**Skills (28).** These load on their own when relevant:
+**Skills (29).** These load on their own when relevant:
 python-patterns, python-testing, pytorch-patterns, django-patterns / -tdd / -security / -verification / -celery, fastapi-patterns, mle-workflow, tdd-workflow (rewritten for pytest / uv / poetry), coding-standards, error-handling, api-design, backend-patterns, database-migrations, postgres-patterns, docker-patterns, git-workflow, search-first, verification-loop, generating-python-installer, regex-vs-llm-structured-text
 
 Swift/iOS: **swiftui-patterns**, **liquid-glass-design** (iOS 26 glass UI), **swift-concurrency-6-2**, **swift-actor-persistence**, **swift-protocol-di-testing**
 
+Phone control: **phone-harness** (see below)
+
 **Rules.** `rules/ecc/common` (style, testing, security, git) plus `rules/ecc/python` and `rules/ecc/swift`. The Python rules apply only to `*.py` files, the Swift rules only to `*.swift` files. No Swift hooks are installed.
 
 **One hook, opt-in per project.** After Claude edits a `.py` file, it runs `ruff check --fix` and `ruff format` and shows Claude any lint it couldn't fix, but **only if that project has a ruff config** (`ruff.toml`, `.ruff.toml`, or a `pyproject.toml` with `[tool.ruff]`). Projects without one are never restyled. To opt a project in, add a `ruff.toml` (it can be empty). If neither `ruff` nor `uvx` is installed, the hook does nothing.
+
+## phone-harness (from a TikTok by @nsaraevhq)
+
+[phone-harness](https://github.com/phone-harness/phone-harness) v0.3.3 (MIT, by shawn pana) lets Claude tap, scroll, type and read a real phone: an iPhone through the Mac's iPhone Mirroring window, or an Android over adb. Only its skill file is included, with a short setup section added at the top.
+
+- **Not installed for you:** the skill tells Claude to install the CLI the first time it's needed: `brew install uv`, then `uv tool install --python 3.12 phone-harness==0.3.3`. Android also needs `brew install android-platform-tools`.
+- **Telemetry:** the CLI sends usage data to PostHog by default, including the task and part of the output, which can contain text from your phone screen. The skill tells Claude to run `phone-harness config set telemetry false` before anything else.
+- **Cloud phones** (Phone Harness Cloud) are paid, about $20 a month or more. The skill tells Claude not to use them unless you ask.
+- **iPhone needs:** macOS 15+, an iOS 18+ iPhone paired in iPhone Mirroring, and Accessibility + Screen Recording permission for the app that runs Python. You connect and unlock the phone yourself.
 
 ## Creative skills (from a second video)
 
