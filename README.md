@@ -42,7 +42,7 @@ python-patterns, python-testing, pytorch-patterns, django-patterns / -tdd / -sec
 
 **Rules.** `rules/ecc/common` (style, testing, security, git) plus `rules/ecc/python`. The Python rules apply only to `*.py` files.
 
-**One hook.** After Claude edits a `.py` file, it runs `ruff check --fix` and `ruff format` on it, and shows Claude any lint it couldn't fix so Claude can fix it. If neither `ruff` nor `uvx` is installed, it does nothing. Install ruff with `pip install ruff` or `uv tool install ruff`.
+**One hook, opt-in per project.** After Claude edits a `.py` file, it runs `ruff check --fix` and `ruff format` and shows Claude any lint it couldn't fix, but **only if that project has a ruff config** (`ruff.toml`, `.ruff.toml`, or a `pyproject.toml` with `[tool.ruff]`). Projects without one are never restyled. To opt a project in, add a `ruff.toml` (it can be empty). If neither `ruff` nor `uvx` is installed, the hook does nothing.
 
 ## Creative skills (from a second video)
 
