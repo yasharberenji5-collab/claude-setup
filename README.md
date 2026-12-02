@@ -1,0 +1,64 @@
+# claude-setup
+
+My Claude Code setup, in one place. Every session I use installs it from this repo:
+- **Cloud sessions** run [`cloud-setup.sh`](cloud-setup.sh) at startup.
+- **My Mac** runs `python3 install.py --auto-update` once. After that, [`update.sh`](update.sh) pulls this repo at the start of each session and reinstalls whenever something changed.
+- **Standing instructions**: [`claude/CLAUDE-memory.md`](claude/CLAUDE-memory.md) is installed as a marked section of `~/.claude/CLAUDE.md`. It tells Claude how to review and add new tools to this repo. Anything else in that file is left alone.
+
+Don't put secrets in this repo: it's public.
+
+---
+
+# ECC: Python edition
+
+A trimmed-down version of [ECC](https://github.com/affaan-m/ECC) v2.2.3 (MIT, by Affaan Mustafa) for Claude Code, focused on Python.
+It keeps the parts that help with Python work and drops the rest: other languages, the hook runtime that runs on every tool call, and ECC's own tooling.
+
+## Install
+
+Needs Python 3.8+. Unzip, then:
+
+```bash
+python3 install.py            # all your projects (~/.claude)
+python3 install.py --project  # run inside a repo: only that repo (./.claude), can be committed
+python3 install.py --no-hook  # skip the ruff auto-format hook
+python3 install.py --no-creative  # skip the video/drawing skills below
+python3 install.py --uninstall
+```
+
+On Windows use `python` instead of `python3`. Restart Claude Code afterwards.
+If you already have a file with the same name, the installer backs it up first and puts it back when you uninstall.
+
+## What's included
+
+**Agents (18).** Claude hands work to these automatically, or you can ask for one by name:
+planner, architect, code-explorer, code-reviewer, **python-reviewer**, **django-reviewer**, **fastapi-reviewer**, **mle-reviewer**, database-reviewer, build-error-resolver, **pytorch-build-resolver**, tdd-guide, security-reviewer, silent-failure-hunter, refactor-cleaner, performance-optimizer, doc-updater, docs-lookup
+
+**Slash commands (8):**
+`/plan` · `/feature-dev` · `/python-review` · `/fastapi-review` · `/build-fix` · `/test-coverage` · `/refactor-clean` · `/update-docs`
+
+**Skills (23).** These load on their own when relevant:
+python-patterns, python-testing, pytorch-patterns, django-patterns / -tdd / -security / -verification / -celery, fastapi-patterns, mle-workflow, tdd-workflow (rewritten for pytest / uv / poetry), coding-standards, error-handling, api-design, backend-patterns, database-migrations, postgres-patterns, docker-patterns, git-workflow, search-first, verification-loop, generating-python-installer, regex-vs-llm-structured-text
+
+**Rules.** `rules/ecc/common` (style, testing, security, git) plus `rules/ecc/python`. The Python rules apply only to `*.py` files.
+
+**One hook.** After Claude edits a `.py` file, it runs `ruff check --fix` and `ruff format` on it, and shows Claude any lint it couldn't fix so Claude can fix it. If neither `ruff` nor `uvx` is installed, it does nothing. Install ruff with `pip install ruff` or `uv tool install ruff`.
+
+## Creative skills (from a second video)
+
+These three come from a TikTok by @jackroberts___. Each is a full copy of a public, MIT-licensed repo, with credit kept.
+
+| Skill | What it does | Needs | Source |
+|---|---|---|---|
+| **bang-motion** | Cinematic motion graphics as a single `index.html` (GSAP): promos, intros, kinetic typography, explainers. Can export to MP4. Its docs are in Indonesian; Claude reads them and replies in English. | A browser. Node or Puppeteer only for MP4 export. | [bangtutorial/bang-motion](https://github.com/bangtutorial/bang-motion) |
+| **vox-director** | Topic in, Vox-style paper-collage explainer video out: script, keyframes, motion, voice-over, captions. | `ffmpeg`, Python + Pillow, and a **paid** Atlas Cloud API key (`ATLASCLOUD_API_KEY`). | [Alisa0808/vox-director](https://github.com/Alisa0808/vox-director) |
+| **painting** | Claude paints in code (oil, watercolor, pencil, ink) with no image model, then critiques its own work and repaints. | `uv` for oil. Node 18+ and Chrome, plus `npm install --prefix ~/.claude/skills/painting/dry`, for the dry media. | [bosphorify/claude-painting-skill](https://github.com/bosphorify/claude-painting-skill) |
+
+**This isn't exactly what the video shows.** Only Bang Motion is the same tool. The video's "Video Auto" (which used a MUAPI key) and "Claude Drawing" skills aren't public anywhere I could find, so vox-director and painting are the closest public equivalents. If you get the video's own links, I can swap them in.
+
+## What changed from upstream ECC
+
+- About 50 language and stack packs not related to Python were dropped, along with ECC's own tooling (session manager, cost tracker, "instincts", multi-model orchestration and the like).
+- ECC's 20+ Node hooks, which fire on every Bash, Edit, Write and MCP call, were swapped for the single ruff hook above.
+- These were left out because Claude Code already has its own version: `/code-review`, `/security-review`, `/simplify`, deep-research.
+- `tdd-workflow` now finds Python test runners instead of npm, pnpm or bun. `/plan` no longer points to commands that aren't included. `docker-patterns` no longer has ECC's internal installer-harness section. `/quality-gate` was removed because it needed the ECC runtime.
