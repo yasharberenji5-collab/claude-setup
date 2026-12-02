@@ -37,12 +37,14 @@ planner, architect, code-explorer, code-reviewer, **python-reviewer**, **django-
 **Slash commands (8):**
 `/plan` · `/feature-dev` · `/python-review` · `/fastapi-review` · `/build-fix` · `/test-coverage` · `/refactor-clean` · `/update-docs`
 
-**Skills (29).** These load on their own when relevant:
+**Skills (36).** These load on their own when relevant:
 python-patterns, python-testing, pytorch-patterns, django-patterns / -tdd / -security / -verification / -celery, fastapi-patterns, mle-workflow, tdd-workflow (rewritten for pytest / uv / poetry), coding-standards, error-handling, api-design, backend-patterns, database-migrations, postgres-patterns, docker-patterns, git-workflow, search-first, verification-loop, generating-python-installer, regex-vs-llm-structured-text
 
 Swift/iOS: **swiftui-patterns**, **liquid-glass-design** (iOS 26 glass UI), **swift-concurrency-6-2**, **swift-actor-persistence**, **swift-protocol-di-testing**
 
 Phone control: **phone-harness** (see below)
+
+3D on the web: **threejs-fundamentals**, **-geometry**, **-materials**, **-lighting**, **-interaction**, **-performance**, **-loaders**, from [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) (MIT, unchanged, license copied into each folder). Added for the 3D recovery body map. Left out: animation, textures, shaders, postprocessing, asset pipeline, react-three-fiber.
 
 **Rules.** `rules/ecc/common` (style, testing, security, git) plus `rules/ecc/python` and `rules/ecc/swift`. The Python rules apply only to `*.py` files, the Swift rules only to `*.swift` files. No Swift hooks are installed.
 
