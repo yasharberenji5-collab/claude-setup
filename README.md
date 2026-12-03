@@ -22,7 +22,7 @@ Needs Python 3.8+. Unzip, then:
 python3 install.py            # all your projects (~/.claude)
 python3 install.py --project  # run inside a repo: only that repo (./.claude), can be committed
 python3 install.py --no-hook  # skip the ruff auto-format hook
-python3 install.py --no-creative  # skip the video/drawing skills below
+python3 install.py --no-creative  # skip the video, drawing and YouTube skills below
 python3 install.py --uninstall
 ```
 
@@ -92,6 +92,23 @@ The video recommends two tools: **find-skills** ([vercel-labs/skills](https://gi
 - **Changed from find-skills:** its step that installs with `npx skills add -g -y` is replaced by "never run `npx skills add`". That command drops a skill straight into `~/.claude/skills` with no review, and this repo would not know about it.
 - **SkillSpector is not installed by this repo.** The skill runs it on demand with `uvx` from NVIDIA's GitHub repo and asks first, because it means running a downloaded tool. It needs `uv` and Python 3.12 or 3.13. Its optional model-based scan needs a paid API key and sends the skill's text to that provider; the skill only uses it if asked.
 - **Not verified:** the video's claim that 1 in 20 skills is malicious, and SkillSpector itself has not been run from this setup yet.
+
+## YouTube skills (from a TikTok by @benkimball.ai)
+
+The video's "top five Claude skills for YouTube" are real and free: all are in [ravsau/youtuber-skills](https://github.com/ravsau/youtuber-skills) (MIT, by CloudYeti). The repo is plain text, 14 small files with no scripts, hooks or downloads, so there was nothing to scan beyond reading it. It is a small repo (13 stars when added), so every file was read in full first. Six skills are installed with the creative skills:
+
+| Skill | Give it | Get back |
+|---|---|---|
+| **youtube-outliers** | a niche or channels | videos that beat their channel's average 3x or more, the format behind each, 3 adaptations |
+| **youtube-packaging** | a topic | 5 title + thumbnail pairs, checked for truth and readability, one pick and a backup |
+| **youtube-script** | a packaged title and key points | a timed hook + setup, tension, payoff script |
+| **youtube-retention** | a retention curve | the curve's shape, where viewers leave, a timestamped fix list |
+| **youtube-comments-to-ideas** | a video's comments | 5 video ideas, each tied to the comment that proves demand |
+| **youtube-virality-gate** | a finished video plan | 8 pass/fail checks and a ship, fix or kill verdict (not in the video, added because it checks for templated mass uploads) |
+
+- **Changed:** outliers now says an outlier is a topic signal and never a video to copy, and shows how to list view counts with `yt-dlp`. Retention's benchmark table is labelled as the author's rules of thumb, with measured reference points beside it. Script gained notes for narrated videos with no one on camera, and a rule that every factual line needs a source. Retention and comments read from the content-agents project when it is signed in to YouTube, instead of the left-out youtube-connect skill.
+- **Left out:** youtube-connect (it sets up read-only YouTube API access; the content-agents project already has its own sign-in), and youtube-lane, -description, -edit-list, -shorts, -channel-audit and -monetization, which overlap with the research and instructions already in content-agents. Say if you want any of them.
+- **Costs nothing** and needs nothing installed.
 
 ## Creative skills (from a second video)
 
