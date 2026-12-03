@@ -37,12 +37,14 @@ planner, architect, code-explorer, code-reviewer, **python-reviewer**, **django-
 **Slash commands (8):**
 `/plan` · `/feature-dev` · `/python-review` · `/fastapi-review` · `/build-fix` · `/test-coverage` · `/refactor-clean` · `/update-docs`
 
-**Skills (36).** These load on their own when relevant:
+**Skills (37).** These load on their own when relevant:
 python-patterns, python-testing, pytorch-patterns, django-patterns / -tdd / -security / -verification / -celery, fastapi-patterns, mle-workflow, tdd-workflow (rewritten for pytest / uv / poetry), coding-standards, error-handling, api-design, backend-patterns, database-migrations, postgres-patterns, docker-patterns, git-workflow, search-first, verification-loop, generating-python-installer, regex-vs-llm-structured-text
 
 Swift/iOS: **swiftui-patterns**, **liquid-glass-design** (iOS 26 glass UI), **swift-concurrency-6-2**, **swift-actor-persistence**, **swift-protocol-di-testing**
 
 Phone control: **phone-harness** (see below)
+
+Finding and checking skills: **skill-vetting** (see below)
 
 3D on the web: **threejs-fundamentals**, **-geometry**, **-materials**, **-lighting**, **-interaction**, **-performance**, **-loaders**, from [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) (MIT, unchanged, license copied into each folder). Added for the 3D recovery body map. Left out: animation, textures, shaders, postprocessing, asset pipeline, react-three-fiber.
 
@@ -76,6 +78,20 @@ Versions are pinned at the top of `plugins.sh`.
 - **Telemetry:** the CLI sends usage data to PostHog by default, including the task and part of the output, which can contain text from your phone screen. The skill tells Claude to run `phone-harness config set telemetry false` before anything else.
 - **Cloud phones** (Phone Harness Cloud) are paid, about $20 a month or more. The skill tells Claude not to use them unless you ask.
 - **iPhone needs:** macOS 15+, an iOS 18+ iPhone paired in iPhone Mirroring, and Accessibility + Screen Recording permission for the app that runs Python. You connect and unlock the phone yourself.
+
+## skill-vetting (from a TikTok by @nathanhodgson.ai)
+
+The video recommends two tools: **find-skills** ([vercel-labs/skills](https://github.com/vercel-labs/skills), MIT), which searches the skills.sh registry, and **SkillSpector** ([NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector), Apache-2.0), which scans a skill for prompt injection, data theft and supply-chain tricks. Both are real and permissively licensed. Neither is copied in as-is; `skill-vetting` is one skill written for this setup that uses both:
+
+1. Search with `npx skills find` (read-only) and GitHub.
+2. Fetch the candidate into a scratch folder without running anything.
+3. Scan it with SkillSpector's offline mode (`--no-llm`: no API key, nothing leaves the machine).
+4. Read every file against a checklist (licence, auto-run scripts, network, credentials, instructions aimed at Claude).
+5. Add it through this repo.
+
+- **Changed from find-skills:** its step that installs with `npx skills add -g -y` is replaced by "never run `npx skills add`". That command drops a skill straight into `~/.claude/skills` with no review, and this repo would not know about it.
+- **SkillSpector is not installed by this repo.** The skill runs it on demand with `uvx` from NVIDIA's GitHub repo and asks first, because it means running a downloaded tool. It needs `uv` and Python 3.12 or 3.13. Its optional model-based scan needs a paid API key and sends the skill's text to that provider; the skill only uses it if asked.
+- **Not verified:** the video's claim that 1 in 20 skills is malicious, and SkillSpector itself has not been run from this setup yet.
 
 ## Creative skills (from a second video)
 
