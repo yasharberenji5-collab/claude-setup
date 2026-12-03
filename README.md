@@ -50,6 +50,24 @@ Phone control: **phone-harness** (see below)
 
 **One hook, opt-in per project.** After Claude edits a `.py` file, it runs `ruff check --fix` and `ruff format` and shows Claude any lint it couldn't fix, but **only if that project has a ruff config** (`ruff.toml`, `.ruff.toml`, or a `pyproject.toml` with `[tool.ruff]`). Projects without one are never restyled. To opt a project in, add a `ruff.toml` (it can be empty). If neither `ruff` nor `uvx` is installed, the hook does nothing.
 
+## Plugins and MCP servers (`plugins.sh`)
+
+Run `./plugins.sh` once on the Mac (cloud sessions run it from `cloud-setup.sh`). It is safe to re-run. Picked from a Dec 2026 search of the official plugin directory and the "best MCP servers for Claude Code" roundups, then filtered for Python + Swift + video work.
+
+| What | Where | Why | Needs |
+|---|---|---|---|
+| **pyright-lsp** (Anthropic plugin) | everywhere | Claude sees Python type errors right after each edit. No context cost. | `pyright` (the script installs it with npm or pip) |
+| **context7** (Upstash plugin, MIT) | everywhere | Current, version-specific library docs. The `docs-lookup` agent was already written for it. | Free; sign in to Context7 when asked. Your doc queries go to Upstash's server. |
+| **swift-lsp** (Anthropic plugin) | Mac | Swift diagnostics, go-to-definition and types for LiftingApp. | Xcode (provides `sourcekit-lsp`) |
+| **MobileBuildMCP** 2.7.1 (Sentry, MIT; formerly XcodeBuildMCP) | Mac | Build, test and run LiftingApp in the Simulator, read its logs, without opening Xcode. | Node 18+, Xcode 16+. Its Sentry crash reporting is switched off. |
+| **kinocut** 2.0.1 (Apache-2.0; formerly mcp-video) | `./plugins.sh --video` inside a clip project | Trim, join, caption and grade clips through FFmpeg, guardrailed, local, no account. ~80 tools, so it's added per project, not globally. | `ffmpeg`, `uv` |
+
+Versions are pinned at the top of `plugins.sh`.
+
+**Left out:** GitHub MCP (the `gh` CLI already covers it), Playwright (cloud sessions already have a browser; little web work here), and code-review / commit / security plugins (built into Claude Code as `/code-review`, `/security-review`, `/simplify`).
+
+**claude.ai connectors** (not in this repo, connect them at claude.ai → Settings → Connectors): Dropbox and Google Drive are already connected. Worth adding: **Context7** (docs in the Claude app too), **vidIQ** (YouTube/TikTok research for the clip projects), **Sentry** (only if LiftingApp reports crashes to Sentry).
+
 ## phone-harness (from a TikTok by @nsaraevhq)
 
 [phone-harness](https://github.com/phone-harness/phone-harness) v0.3.3 (MIT, by shawn pana) lets Claude tap, scroll, type and read a real phone: an iPhone through the Mac's iPhone Mirroring window, or an Android over adb. Only its skill file is included, with a short setup section added at the top.

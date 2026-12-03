@@ -5,6 +5,7 @@
 rm -rf /tmp/claude-setup
 if git clone -q --depth 1 https://github.com/yasharberenji5-collab/claude-setup /tmp/claude-setup; then
   python3 /tmp/claude-setup/install.py >/dev/null 2>&1 || true
+  bash /tmp/claude-setup/plugins.sh >/dev/null 2>&1 || true
 fi
 command -v ruff >/dev/null || pip install -q ruff >/dev/null 2>&1 || true
 rm -rf /tmp/claude-setup
