@@ -23,3 +23,16 @@ session I use: cloud sessions install it at startup, and my Mac pulls it at sess
 - My projects are in `~/Projects` on my Mac (LiftingApp, clip-pipeline, clip-work, clipbot).
   Remote Control shares that folder with cloud sessions.
 - Never put secrets, API keys or personal details in the claude-setup repo: it is public.
+
+## Memory: my Obsidian vault
+
+- My Obsidian vault on my Mac is your long-term memory: `~/yashar` (if it has moved, its path is
+  in `~/Library/Application Support/obsidian/obsidian.json`). Its index note is `Claude Memory.md`.
+- When I say "learn this", "remember this" or similar, save it as a note in the vault: one note per
+  topic, dated, in a folder per topic, and add a one-line link to it in `Claude Memory.md`. Personal
+  and business details go there, never in this repo.
+- Before working on something I may have notes on (a business, a project, a plan), read
+  `Claude Memory.md` first.
+- From a cloud session, attach my Mac (list_computer_folders, then request_computer_folder for
+  Projects) and read the vault with `_host`. It is outside `~/Projects`, so my Mac may ask me
+  first. If the Mac isn't online, tell me instead of guessing what the notes say.

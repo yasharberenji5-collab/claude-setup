@@ -3,7 +3,7 @@
 My Claude Code setup, in one place. Every session I use installs it from this repo:
 - **Cloud sessions** run [`cloud-setup.sh`](cloud-setup.sh) at startup.
 - **My Mac** runs `python3 install.py --auto-update` once. After that, [`update.sh`](update.sh) pulls this repo at the start of each session and reinstalls whenever something changed.
-- **Standing instructions**: [`claude/CLAUDE-memory.md`](claude/CLAUDE-memory.md) is installed as a marked section of `~/.claude/CLAUDE.md`. It tells Claude how to review and add new tools to this repo. Anything else in that file is left alone.
+- **Standing instructions**: [`claude/CLAUDE-memory.md`](claude/CLAUDE-memory.md) is installed as a marked section of `~/.claude/CLAUDE.md`. It tells Claude how to review and add new tools to this repo, and that my Obsidian vault on the Mac is its memory ("learn this" saves a note there, never here). Anything else in that file is left alone.
 
 Don't put secrets in this repo: it's public.
 
@@ -37,7 +37,7 @@ planner, architect, code-explorer, code-reviewer, **python-reviewer**, **django-
 **Slash commands (8):**
 `/plan` · `/feature-dev` · `/python-review` · `/fastapi-review` · `/build-fix` · `/test-coverage` · `/refactor-clean` · `/update-docs`
 
-**Skills (37).** These load on their own when relevant:
+**Skills (38).** These load on their own when relevant:
 python-patterns, python-testing, pytorch-patterns, django-patterns / -tdd / -security / -verification / -celery, fastapi-patterns, mle-workflow, tdd-workflow (rewritten for pytest / uv / poetry), coding-standards, error-handling, api-design, backend-patterns, database-migrations, postgres-patterns, docker-patterns, git-workflow, search-first, verification-loop, generating-python-installer, regex-vs-llm-structured-text
 
 Swift/iOS: **swiftui-patterns**, **liquid-glass-design** (iOS 26 glass UI), **swift-concurrency-6-2**, **swift-actor-persistence**, **swift-protocol-di-testing**
@@ -45,6 +45,8 @@ Swift/iOS: **swiftui-patterns**, **liquid-glass-design** (iOS 26 glass UI), **sw
 Phone control: **phone-harness** (see below)
 
 Finding and checking skills: **skill-vetting** (see below)
+
+Business ideas: **business-brief-review** reads a business plan, partner or investor pitch, or offer as the person it's for, and says what they'll push on: the alternative the buyer already has, whether the pricing matches the claims, the cheapest test of demand, who does the work, legal limits, and fixes to the writing. Written for this setup; it looks up competitors and rules instead of guessing. Needs nothing installed.
 
 3D on the web: **threejs-fundamentals**, **-geometry**, **-materials**, **-lighting**, **-interaction**, **-performance**, **-loaders**, from [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) (MIT, unchanged, license copied into each folder). Added for the 3D recovery body map. Left out: animation, textures, shaders, postprocessing, asset pipeline, react-three-fiber.
 
