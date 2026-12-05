@@ -37,10 +37,14 @@ planner, architect, code-explorer, code-reviewer, **python-reviewer**, **django-
 **Slash commands (8):**
 `/plan` · `/feature-dev` · `/python-review` · `/fastapi-review` · `/build-fix` · `/test-coverage` · `/refactor-clean` · `/update-docs`
 
-**Skills (38).** These load on their own when relevant:
+**Skills (49).** These load on their own when relevant:
 python-patterns, python-testing, pytorch-patterns, django-patterns / -tdd / -security / -verification / -celery, fastapi-patterns, mle-workflow, tdd-workflow (rewritten for pytest / uv / poetry), coding-standards, error-handling, api-design, backend-patterns, database-migrations, postgres-patterns, docker-patterns, git-workflow, search-first, verification-loop, generating-python-installer, regex-vs-llm-structured-text
 
 Swift/iOS: **swiftui-patterns**, **liquid-glass-design** (iOS 26 glass UI), **swift-concurrency-6-2**, **swift-actor-persistence**, **swift-protocol-di-testing**
+
+Swift/iOS, added Dec 2026 (see "Skills added from a full search" below): **swiftui-pro**, **swiftdata-pro**, **swift-testing-pro**, **swift-concurrency**, **swiftui-performance-audit**, **app-store-changelog**
+
+Working method: **systematic-debugging**, **grilling**, **handoff**. Design and writing: **frontend-design**, **humanizer**
 
 Phone control: **phone-harness** (see below)
 
@@ -71,6 +75,29 @@ Versions are pinned at the top of `plugins.sh`.
 **Left out:** GitHub MCP (the `gh` CLI already covers it), Playwright (cloud sessions already have a browser; little web work here), and code-review / commit / security plugins (built into Claude Code as `/code-review`, `/security-review`, `/simplify`).
 
 **claude.ai connectors** (not in this repo, connect them at claude.ai → Settings → Connectors): Dropbox and Google Drive are already connected. Worth adding: **Context7** (docs in the Claude app too), **vidIQ** (YouTube/TikTok research for the clip projects), **Sentry** (only if LiftingApp reports crashes to Sentry).
+
+## Skills added from a full search (Dec 2026)
+
+A sweep of GitHub, skills.sh roundups and the official plugin directory for anything worth adding on top of the above. Eleven repos were fetched into a scratch folder and read; eleven skills from six of them were kept. All are plain text apart from one 30-line git script, none install hooks, and none need an account or a paid key. Each folder keeps its upstream licence.
+
+| Skill | What it's for | Source |
+|---|---|---|
+| **swiftui-pro** | Reviews SwiftUI code for deprecated API, navigation, accessibility, performance and data-flow mistakes. | [twostraws/SwiftUI-Agent-Skill](https://github.com/twostraws/SwiftUI-Agent-Skill) (MIT, Paul Hudson) |
+| **swiftdata-pro** | SwiftData rules: model design, predicates, indexing, CloudKit limits, actor boundaries. LiftingApp imports SwiftData in 41 files. | [twostraws/SwiftData-Agent-Skill](https://github.com/twostraws/SwiftData-Agent-Skill) (MIT) |
+| **swift-testing-pro** | Swift Testing (`@Test`, `#expect`), async tests, moving off XCTest. LiftingApp has 28 Swift Testing files and 8 XCTest ones. | [twostraws/Swift-Testing-Agent-Skill](https://github.com/twostraws/Swift-Testing-Agent-Skill) (MIT) |
+| **swift-concurrency** | The deep reference: actors, Sendable, tasks, async sequences, Swift 6 migration, Core Data, testing. The existing `swift-concurrency-6-2` stays as the short version. | [AvdLee/Swift-Concurrency-Agent-Skill](https://github.com/AvdLee/Swift-Concurrency-Agent-Skill) (MIT, Antoine van der Lee) |
+| **swiftui-performance-audit** | Finds the cause of janky scrolling, hangs and excess view updates from code, then tells you what to capture in Instruments. | [Dimillian/Skills](https://github.com/Dimillian/Skills) (MIT, Thomas Ricouard) |
+| **app-store-changelog** | Turns the commits since the last git tag into App Store "What's New" text. | Dimillian/Skills |
+| **systematic-debugging** | Find the root cause before proposing a fix; stop and rethink after three failed fixes. | [obra/superpowers](https://github.com/obra/superpowers) (MIT, Jesse Vincent) |
+| **grilling** | Say "grill me": Claude interviews you about a plan, one round of numbered questions at a time, each with its recommended answer. | [mattpocock/skills](https://github.com/mattpocock/skills) (MIT) |
+| **handoff** | `/handoff`: writes a summary of the conversation for a fresh session to continue from. Only runs when you ask. | mattpocock/skills |
+| **frontend-design** | Web pages that don't look templated: palette, type and layout chosen for the subject. For the content-agents site. | [anthropics/skills](https://github.com/anthropics/skills) (Apache-2.0) |
+| **humanizer** | Rewrites text to remove the habits that mark it as AI-written, without changing what it says. For scripts, captions and store text. | [blader/humanizer](https://github.com/blader/humanizer) (MIT, Siqi Chen) |
+
+- **Changed:** swift-concurrency had 80 links to the author's paid course, which were removed, along with fixes to four out-of-date or wrong statements (Xcode version for Swift 6.2 settings, `Observations` described as unreleased, `Task.checkCancellation()` described as suspending). The three twostraws skills told Claude to recommend each other's GitHub pages; those lines now point at the installed skills. A line in swift-testing-pro telling Claude not to second-guess the skill was removed. systematic-debugging now points at `tdd-workflow` and `verification-loop` instead of superpowers skills that aren't here, and its npm-only bisection script was replaced with a pytest note. Codex metadata, icons and plugin manifests were dropped throughout.
+- **Worth knowing:** swiftui-pro states that iOS 27, Xcode 27.1 and Swift 6.4 exist and gives advice for them. It checks the project's deployment target first.
+- **Left out:** the rest of superpowers (its planning, TDD, review and worktree skills duplicate ECC's and Claude Code's own, and it installs a hook that runs every session); Trail of Bits skills (CC BY-SA licence, and modern-python installs shims that intercept `pip` and `python`); Remotion skills (no project uses Remotion; bang-motion covers motion graphics); Anthropic's webapp-testing and mcp-builder (no web app or MCP server to build yet); Dimillian's ios-debugger-agent (written for the old XcodeBuildMCP tool names; MobileBuildMCP describes its own tools); big bundles such as alirezarezvani/claude-skills (410 skills; each installed skill costs context in every session); usage meters and status lines (`/usage` and `/statusline` are built in).
+- **Not run:** SkillSpector. The session's safety check blocked it, so the review was by reading: every file of every kept skill, the two largest sets by separate reviewers.
 
 ## phone-harness (from a TikTok by @nsaraevhq)
 
