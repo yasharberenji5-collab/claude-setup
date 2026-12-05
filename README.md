@@ -158,3 +158,17 @@ These three come from a TikTok by @jackroberts___. Each is a full copy of a publ
 - ECC's 20+ Node hooks, which fire on every Bash, Edit, Write and MCP call, were swapped for the single ruff hook above.
 - These were left out because Claude Code already has its own version: `/code-review`, `/security-review`, `/simplify`, deep-research.
 - `tdd-workflow` now finds Python test runners instead of npm, pnpm or bun. `/plan` no longer points to commands that aren't included. `docker-patterns` no longer has ECC's internal installer-harness section. `/quality-gate` was removed because it needed the ECC runtime.
+
+## Desktop apps on the Mac (from a TikTok by @theromanknox)
+
+Not Claude skills: free GitHub replacements for paid apps, installed on the Mac in Dec 2026. Nothing in this repo installs them; this is the record of what is there and how to put it back.
+
+| App | Replaces | Install | Notes |
+|---|---|---|---|
+| [AppFlowy](https://github.com/AppFlowy-IO/AppFlowy) (AGPL-3.0) | Notion | `brew install --cask appflowy` | Notarized. Works offline; its cloud sync is optional. |
+| [Cap](https://github.com/CapSoftware/Cap) (AGPL-3.0, parts MIT) | Loom | `brew install --cask cap` | Notarized. Local recording is free; share links use Cap's paid cloud or your own server. |
+| [OpenWhispr](https://github.com/OpenWhispr/openwhispr) (MIT) | Wispr Flow | `brew install --cask openwhispr` | Notarized. Pick a local model for offline dictation. |
+| [VoiceStudio](https://github.com/debpalash/VoiceStudio) (AGPL-3.0) | ElevenLabs | `brew tap debpalash/tap && brew install --cask debpalash/tap/voicestudio` | Notarized. The default OmniVoice model weights are non-commercial (CC-BY-NC): pick another engine for monetised videos. |
+
+- **Downloaded, not installed:** Open Higgsfield ([Open-Generative-AI](https://github.com/Anil-matcha/Open-Generative-AI), MIT). Its DMG is in `~/Downloads/open-generative-ai/`. The app is not notarized by Apple, so macOS blocks it until you allow it yourself. Cloud generations are paid through your own Muapi key; its bundled local image models are free.
+- **Left out:** OpenSEO (keyword data is pay-per-use through DataForSEO), OpenProject, Cal.diy and Chatwoot (each is a web server plus database that has to stay running, and the last two only help if the Mac is reachable from the internet).
