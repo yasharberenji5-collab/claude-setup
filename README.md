@@ -34,8 +34,8 @@ If you already have a file with the same name, the installer backs it up first a
 **Agents (20).** Claude hands work to these automatically, or you can ask for one by name:
 planner, architect, code-explorer, code-reviewer, **python-reviewer**, **django-reviewer**, **fastapi-reviewer**, **mle-reviewer**, database-reviewer, build-error-resolver, **pytorch-build-resolver**, tdd-guide, security-reviewer, silent-failure-hunter, refactor-cleaner, performance-optimizer, doc-updater, docs-lookup, **swift-reviewer**, **swift-build-resolver**
 
-**Slash commands (8):**
-`/plan` · `/feature-dev` · `/python-review` · `/fastapi-review` · `/build-fix` · `/test-coverage` · `/refactor-clean` · `/update-docs`
+**Slash commands (9):**
+`/plan` · `/feature-dev` · `/python-review` · `/fastapi-review` · `/build-fix` · `/test-coverage` · `/refactor-clean` · `/update-docs` · `/grok`
 
 **Skills (49).** These load on their own when relevant:
 python-patterns, python-testing, pytorch-patterns, django-patterns / -tdd / -security / -verification / -celery, fastapi-patterns, mle-workflow, tdd-workflow (rewritten for pytest / uv / poetry), coding-standards, error-handling, api-design, backend-patterns, database-migrations, postgres-patterns, docker-patterns, git-workflow, search-first, verification-loop, generating-python-installer, regex-vs-llm-structured-text
@@ -47,6 +47,8 @@ Swift/iOS, added Dec 2026 (see "Skills added from a full search" below): **swift
 Working method: **systematic-debugging**, **grilling**, **handoff**. Design and writing: **frontend-design**, **humanizer**
 
 Phone control: **phone-harness** (see below)
+
+Claude and Grok together: `/grok` and `tools/claude-grok/` (see below)
 
 Finding and checking skills: **skill-vetting** (see below)
 
@@ -172,3 +174,12 @@ Not Claude skills: free GitHub replacements for paid apps, installed on the Mac 
 
 - **Downloaded, not installed:** Open Higgsfield ([Open-Generative-AI](https://github.com/Anil-matcha/Open-Generative-AI), MIT). Its DMG is in `~/Downloads/open-generative-ai/`. The app is not notarized by Apple, so macOS blocks it until you allow it yourself. Cloud generations are paid through your own Muapi key; its bundled local image models are free.
 - **Left out:** OpenSEO (keyword data is pay-per-use through DataForSEO), OpenProject, Cal.diy and Chatwoot (each is a web server plus database that has to stay running, and the last two only help if the Mac is reachable from the internet).
+
+## Claude and Grok together
+
+`tools/claude-grok/` lets Claude and Grok work on a task automatically. It uses the xAI API, because the Grok app itself cannot be automated. The API is billed separately from any Grok or X subscription.
+
+- `grok.py "question"` asks Grok one question.
+- `duo.py "task" --dir <folder> [--rounds 3] [--edit]` has Claude draft, Grok review and Claude revise until Grok replies APPROVED. Transcripts go to `tools/claude-grok/runs/` (ignored by git).
+- Put your key in `XAI_API_KEY` or in `~/.config/claude-grok/key` (`chmod 600`). Never put it in this repo.
+- Use it as `/grok ask ...` or `/grok duo ...`.
