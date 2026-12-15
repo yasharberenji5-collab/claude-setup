@@ -7,6 +7,7 @@ Model:  env GROK_MODEL, else the first model the API lists for your key.
 """
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -53,10 +54,12 @@ def pick_model(key):
     if chosen:
         return chosen
     models = [m["id"] for m in call("/models", key).get("data", [])]
-    grok_models = [m for m in models if m.startswith("grok")]
-    if not grok_models:
-        raise SystemExit("No grok models available for this key.")
-    return sorted(grok_models)[-1]
+    # Plain chat models are named grok-<major>.<minor>; this skips the
+    # imagine (image/video), multi-agent and dated variants.
+    chat = [m for m in models if re.fullmatch(r"grok-\d+(\.\d+)?", m)]
+    if not chat:
+        raise SystemExit("No grok chat models available for this key.")
+    return max(chat, key=lambda m: tuple(int(p) for p in m[5:].split(".")))
 
 
 def ask(prompt, system=None):
