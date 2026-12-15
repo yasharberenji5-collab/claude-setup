@@ -181,5 +181,6 @@ Not Claude skills: free GitHub replacements for paid apps, installed on the Mac 
 
 - `grok.py "question"` asks Grok one question.
 - `duo.py "task" --dir <folder> [--rounds 3] [--edit]` has Claude draft, Grok review and Claude revise until Grok replies APPROVED. Transcripts go to `tools/claude-grok/runs/` (ignored by git).
+- `talk.py "goal" --dir <folder> [--turns 6] [--context FILE ...] [--edit]` is an open back-and-forth. Claude keeps its memory through a resumed `claude -p` session, Grok through the message history. Either ends it with `DONE:`.
 - Put your key in `XAI_API_KEY` or in `~/.config/claude-grok/key` (`chmod 600`). Never put it in this repo.
-- Use it as `/grok ask ...` or `/grok duo ...`.
+- Use it as `/grok ask ...`, `/grok duo ...` or `/grok talk ...`.

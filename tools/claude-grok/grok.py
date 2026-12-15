@@ -62,18 +62,23 @@ def pick_model(key):
     return max(chat, key=lambda m: tuple(int(p) for p in m[5:].split(".")))
 
 
-def ask(prompt, system=None):
+def chat(messages):
+    """Send a full message history (list of role/content dicts); return the reply."""
     key = load_key()
-    messages = []
-    if system:
-        messages.append({"role": "system", "content": system})
-    messages.append({"role": "user", "content": prompt})
     body = call(
         "/chat/completions",
         key,
         {"model": pick_model(key), "messages": messages},
     )
     return body["choices"][0]["message"]["content"]
+
+
+def ask(prompt, system=None):
+    messages = []
+    if system:
+        messages.append({"role": "system", "content": system})
+    messages.append({"role": "user", "content": prompt})
+    return chat(messages)
 
 
 if __name__ == "__main__":
